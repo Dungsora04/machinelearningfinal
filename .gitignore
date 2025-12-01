@@ -25,18 +25,11 @@ dist/
 # 🧠 AI MODELS & DATA (Crucial for GitHub)
 # ========================
 # Ignore large weight files (too big for free GitHub)
-*.pth
 *.pt
 *.pb
 *.onnx
 *.h5
 
-# Ignore the 'models' folder if it only contains downloaded weights
-models/
-
-# Ignore the test images folder (User data)
-test/
-test-images/
 
 # ========================
 # ⚛️ NODE.JS (Web & Mobile)
