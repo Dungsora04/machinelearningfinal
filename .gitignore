@@ -1,0 +1,78 @@
+# ========================
+# 🐍 PYTHON / BACKEND
+# ========================
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Byte-compiled / Optimized files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+
+# Environment Variables
+.env
+.env.local
+
+# ========================
+# 🧠 AI MODELS & DATA (Crucial for GitHub)
+# ========================
+# Ignore large weight files (too big for free GitHub)
+*.pth
+*.pt
+*.pb
+*.onnx
+*.h5
+
+# Ignore the 'models' folder if it only contains downloaded weights
+models/
+
+# Ignore the test images folder (User data)
+test/
+test-images/
+
+# ========================
+# ⚛️ NODE.JS (Web & Mobile)
+# ========================
+# Dependencies (Never commit these!)
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# 📱 EXPO / REACT NATIVE
+# ========================
+.expo/
+*.jks
+*.keystore
+*.aab
+*.apk
+android/
+ios/
+web-build/
+
+# ========================
+# 🌐 REACT (Vite/Web)
+# ========================
+dist/
+dist-ssr/
+coverage/
+
+# ========================
+# 💻 SYSTEM / IDE
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
