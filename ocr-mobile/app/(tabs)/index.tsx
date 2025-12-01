@@ -134,7 +134,6 @@ export default function App() {
     if (ocrData.length === 0) return;
     const text = ocrData.map(item => item.text).join(' ');
     await Clipboard.setStringAsync(text);
-    Alert.alert("Copied!", "Text has been copied to clipboard.");
   };
 
   const fullText = ocrData.map(item => item.text).join(' ');
