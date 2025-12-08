@@ -2,13 +2,14 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView, Alert, ActivityIndicator, Platform, Modal, FlatList } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as Clipboard from 'expo-clipboard';
-import * as FileSystem from 'expo-file-system/legacy'; // <--- NEW IMPORT
+import * as FileSystem from 'expo-file-system/legacy'; 
 import { useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import MaskedView from '@react-native-masked-view/masked-view';
 
-// ⚠️ KEEP THIS UPDATED WITH YOUR IPCONFIG
-const API_URL = 'http://192.168.3.4:5000'; 
+// const API_URL = 'http://192.168.3.4:7860'; 
+
+const API_URL = 'https://dungsora04-ocr-backend.hf.space'; 
 
 const GradientText = (props) => {
   return (
@@ -31,11 +32,9 @@ export default function App() {
   const [activeModel, setActiveModel] = useState(null); 
   const [showMetrics, setShowMetrics] = useState(false);
 
-  // --- NEW: TEST DRAWER STATE ---
   const [modalVisible, setModalVisible] = useState(false);
   const [testFiles, setTestFiles] = useState([]);
 
-  // 1. Fetch File List
   const openTestDrawer = async () => {
     try {
       const response = await fetch(`${API_URL}/test-files`);
@@ -47,22 +46,21 @@ export default function App() {
     }
   };
 
-  // 2. Download & Load File
+
   const loadTestFile = async (filename) => {
     try {
-      setModalVisible(false); // Close modal immediately
+      setModalVisible(false); 
       
-      // Define where to save on phone
       const localUri = FileSystem.cacheDirectory + filename;
 
-      // Download from Python Server
+   
       const downloadRes = await FileSystem.downloadAsync(
         `${API_URL}/test-images/${filename}`,
         localUri
       );
 
       if (downloadRes.status === 200) {
-        setImage({ uri: downloadRes.uri }); // Set as current image
+        setImage({ uri: downloadRes.uri });
         setOcrData([]);
         setShowMetrics(false);
         setActiveModel(null);
@@ -141,10 +139,8 @@ export default function App() {
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
-      
-      {/* HEADER */}
+    
       <View style={styles.header}>
-        {/* Quick Load Button (Top Right) */}
         <TouchableOpacity style={styles.quickLoadBtn} onPress={openTestDrawer}>
           <Text style={styles.quickLoadText}>⚡</Text>
         </TouchableOpacity>
@@ -157,7 +153,6 @@ export default function App() {
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         
-        {/* IMAGE PREVIEW */}
         <TouchableOpacity onPress={pickImage} style={styles.imageCard}>
           {image ? (
             <Image source={{ uri: image.uri }} style={styles.image} resizeMode="contain" />
@@ -168,7 +163,7 @@ export default function App() {
           )}
         </TouchableOpacity>
 
-        {/* CONTROLS */}
+
         <View style={styles.controls}>
           <TouchableOpacity 
             style={[styles.btn, styles.btnCyan, (!image || loading) && styles.disabled]} 
@@ -189,10 +184,9 @@ export default function App() {
 
         {loading && <ActivityIndicator size="large" color="#22d3ee" style={{ marginTop: 20 }} />}
 
-        {/* RESULTS AREA */}
+
         {!loading && ocrData.length > 0 && (
           <View>
-            {/* TEXT OUTPUT */}
             <View style={[styles.resultCard, activeModel === 'grcnn' ? styles.borderCyan : styles.borderPurple]}>
               <View style={styles.resultHeader}>
                 <Text style={styles.sectionTitle}> >> DECODED TEXT</Text>
@@ -207,7 +201,6 @@ export default function App() {
               </TouchableOpacity>
             </View>
 
-            {/* CONFIDENCE METRICS */}
             <View style={[styles.resultCard, styles.borderSlate]}>
               <View style={styles.resultHeader}>
                 <Text style={styles.sectionTitle}> >> CONFIDENCE METRICS</Text>
@@ -243,7 +236,6 @@ export default function App() {
         )}
       </ScrollView>
 
-      {/* --- QUICK LOAD MODAL --- */}
       <Modal
         animationType="slide"
         transparent={true}
@@ -303,7 +295,6 @@ const styles = StyleSheet.create({
     textShadowRadius: 5,
   },
   
-  // NEW: Quick Load Button
   quickLoadBtn: {
     position: 'absolute',
     top: 55,

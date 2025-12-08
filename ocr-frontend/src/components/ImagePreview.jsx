@@ -6,9 +6,7 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
   const [hoveredBox, setHoveredBox] = useState(null);
   const [showBoxes, setShowBoxes] = useState(false);
 
-  // --- DRAWING LOGIC ---
   useEffect(() => {
-    // 1. Safety Checks
     const img = imageRef.current;
     const canvas = canvasRef.current;
     if (!img || !canvas || !imageSrc) return;
@@ -36,7 +34,6 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
       const rectW = w * scaleX;
       const rectH = h * scaleY;
 
-      // Glow effect
       ctx.shadowBlur = hoveredBox === index ? 15 : 0;
       ctx.shadowColor = baseColor;
 
@@ -44,32 +41,25 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
       ctx.lineWidth = hoveredBox === index ? 3 : 2;
       ctx.strokeRect(rectX, rectY, rectW, rectH);
 
-      // --- TEXT LABEL FIX ---
+
       if (hoveredBox === index) {
         ctx.shadowBlur = 0; 
         
-        // 1. SET FONT FIRST (So we measure correctly)
         ctx.font = 'bold 14px monospace'; 
         
-        // 2. MEASURE TEXT
         const textMetrics = ctx.measureText(item.text);
         const textWidth = textMetrics.width;
-        const padding = 8; // Extra space on sides
-        
-        // 3. DRAW BACKGROUND (Width = Text + Padding * 2)
+        const padding = 8; 
         ctx.fillStyle = baseColor;
-        // Draw rect slightly higher (-26) to fit 14px font
         ctx.fillRect(rectX, rectY - 26, textWidth + (padding * 2), 26);
         
-        // 4. DRAW TEXT
+
         ctx.fillStyle = '#000000';
-        // Draw text with left padding
         ctx.fillText(item.text, rectX + padding, rectY - 8);
       }
     });
   }, [data, activeModel, hoveredBox, imageSrc, showBoxes]);
 
-  // --- MOUSE LOGIC ---
   const handleMouseMove = (e) => {
     if (!showBoxes || !data || !imageRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
@@ -82,7 +72,6 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
     let found = null;
     data.forEach((item, index) => {
       const [x, y, w, h] = item.box;
-      // Apply scale to hitbox check too!
       const rectX = x * scaleX;
       const rectY = y * scaleY;
       const rectW = w * scaleX;
@@ -100,7 +89,6 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
 
   return (
     <div className="w-full max-w-4xl bg-slate-800 border border-slate-700 p-1 rounded-xl shadow-2xl mb-8 relative group">
-      {/* Header */}
       <div className="flex justify-between items-center mb-2 px-4 py-2 border-b border-slate-700 bg-slate-900/50 rounded-t-lg">
         <div className="flex items-center gap-4">
           <h3 className="font-bold text-cyan-500 tracking-wider text-sm">>> VISUAL FEED</h3>
@@ -123,9 +111,6 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
         )}
       </div>
 
-      {/* --- IMAGE CONTAINER (FIXED ALIGNMENT) --- */}
-      {/* We use 'flex justify-center' on the outer box, but the inner 'relative' div is 'w-fit'. 
-          This forces the canvas to sit exactly on top of the image pixels, no whitespace. */}
       <div className="bg-black/90 p-4 rounded-b-lg flex justify-center overflow-auto">
         <div className="relative w-fit h-fit shadow-2xl"> 
            <img 
@@ -133,7 +118,6 @@ const ImagePreview = ({ imageSrc, data, activeModel, setActiveModel, hasData }) 
              src={imageSrc} 
              alt="Preview" 
              className="block max-h-[500px] w-auto"
-             // Trigger redraw when image actually loads and takes up space
              onLoad={() => setShowBoxes(showBoxes)} 
            />
            <canvas 

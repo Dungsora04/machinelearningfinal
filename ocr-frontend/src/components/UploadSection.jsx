@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import axios from 'axios';
+import { API_URL } from '../config';
 
 const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode }) => {
-  // State for the Test File Drawer
   const [showDrawer, setShowDrawer] = useState(false);
   const [testFiles, setTestFiles] = useState([]);
 
-  // Fetch file list when opening drawer
   const toggleDrawer = async () => {
     if (!showDrawer) {
       try {
-        const res = await axios.get('http://localhost:5000/test-files');
+        const res = await axios.get(`${API_URL}/test-files`);
         setTestFiles(res.data);
       } catch (err) {
         console.error("Failed to load test files", err);
@@ -20,14 +19,13 @@ const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode
     setShowDrawer(!showDrawer);
   };
 
-  // Load a specific file from the server and convert to a JS File object
+
   const loadTestFile = async (filename) => {
     try {
-      const response = await fetch(`http://localhost:5000/test-images/${filename}`);
+      const response = await fetch(`${API_URL}/test-images/${filename}`);
       const blob = await response.blob();
       const file = new File([blob], filename, { type: blob.type });
       
-      // Update the parent state (just like drag-and-drop)
       onFileSelect(file);
       setShowDrawer(false);
     } catch (err) {
@@ -42,7 +40,6 @@ const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode
   return (
     <div className="w-full max-w-4xl bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl shadow-[0_0_20px_rgba(0,0,0,0.5)] p-6 mb-8 relative">
       
-      {/* --- NEW: TEST FILE DRAWER (Absolute Positioned) --- */}
       {showDrawer && (
         <div className="absolute top-0 right-0 z-50 mt-16 mr-6 w-64 bg-slate-800 border border-slate-600 rounded-lg shadow-2xl overflow-hidden">
           <div className="bg-slate-900 p-2 border-b border-slate-700 flex justify-between items-center">
@@ -64,7 +61,6 @@ const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode
         </div>
       )}
 
-      {/* Drag & Drop Area */}
       <div 
         {...getRootProps()} 
         className={`border-2 border-dashed rounded-lg p-10 text-center cursor-pointer transition-all duration-300 relative
@@ -78,7 +74,6 @@ const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode
           {imageFile ? `>> FILE LOADED: ${imageFile.name}` : '>> CLICK TO UPLOAD [OR DRAG FILE HERE]'}
         </p>
 
-        {/* --- NEW: QUICK LOAD BUTTON (Inside the drop zone) --- */}
         <button 
           onClick={(e) => { e.stopPropagation(); toggleDrawer(); }}
           className="absolute top-3 right-3 text-xs bg-slate-700 hover:bg-slate-600 text-slate-300 px-3 py-1 rounded border border-slate-500 flex items-center gap-1 z-10"
@@ -87,7 +82,6 @@ const UploadSection = ({ onFileSelect, imageFile, loading, runOCR, setVisualMode
         </button>
       </div>
 
-      {/* Controls */}
       <div className="flex justify-between items-center mt-6">
         <div className="flex space-x-3">
           <button 

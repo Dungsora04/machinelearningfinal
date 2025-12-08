@@ -6,7 +6,6 @@ body {
 }
 
 @layer utilities {
-  /* This utility helps specific containers if needed */
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -15,48 +14,43 @@ body {
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #334155; /* slate-700 */
+    background-color: #334155;
     border-radius: 20px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #22d3ee; /* cyan-400 */
+    background-color: #22d3ee;
   }
 }
 
-/* --- GLOBAL SCROLLBAR STYLING (The "Cyberpunk" Look) --- */
-
-/* 1. For Webkit Browsers (Chrome, Edge, Safari) */
 ::-webkit-scrollbar {
-  width: 8px;      /* Width of vertical scrollbar */
-  height: 8px;     /* Height of horizontal scrollbar */
+  width: 8px;      
+  height: 8px;  
 }
 
-/* The Background of the scrollbar (Track) */
 ::-webkit-scrollbar-track {
-  background: #0f172a; /* Matches bg-slate-900 */
-  border-left: 1px solid #1e293b; /* Subtle border */
+  background: #0f172a;
+  border-left: 1px solid #1e293b; 
 }
 
-/* The Moving Part (Thumb) */
 ::-webkit-scrollbar-thumb {
-  background: #334155; /* slate-700 */
+  background: #334155; 
   border-radius: 4px;
-  border: 2px solid #0f172a; /* Padding effect */
+  border: 2px solid #0f172a; 
 }
 
-/* Hover Effect - The "Neon Interaction" */
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee; /* cyan-400 */
-  box-shadow: 0 0 10px #22d3ee; /* Glow effect */
+  background: #22d3ee; 
+  box-shadow: 0 0 10px #22d3ee; 
 }
 
-/* Corner (where vertical meets horizontal) */
+
 ::-webkit-scrollbar-corner {
   background: #0f172a;
 }
 
-/* 2. For Firefox (Limited styling support) */
+
 html {
   scrollbar-width: thin;
-  scrollbar-color: #334155 #0f172a; /* Thumb Track */
+  scrollbar-color: #334155 #0f172a; 
 }

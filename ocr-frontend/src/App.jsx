@@ -4,6 +4,7 @@ import UploadSection from './components/UploadSection';
 import ImagePreview from './components/ImagePreview';
 import TextResult from './components/TextResult';
 import ComparisonTables from './components/ComparisonTables';
+import { API_URL } from './config';
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -21,8 +22,6 @@ function App() {
     setOcrDataCRNN([]);
   };
 
-  // --- FIXED FUNCTION ---
-  // We added a second argument: specificModel
   const runOCR = async (mode, specificModel = null) => {
     if (!imageFile) return;
     setLoading(true);
@@ -31,27 +30,22 @@ function App() {
     formData.append('file', imageFile);
     const config = { headers: { 'Content-Type': 'multipart/form-data' } };
 
-    // Determine which model to run. 
-    // If specificModel is passed (e.g. 'crnn'), use it. 
-    // Otherwise, fallback to whatever is currently active.
     const targetModel = specificModel || activeVisual;
 
     try {
       if (mode === 'single') {
         const endpoint = targetModel === 'grcnn' 
-          ? 'http://localhost:5000/ocr/grcnn' 
-          : 'http://localhost:5000/ocr/crnn';
+          ? `${API_URL}/ocr/grcnn`
+          : `${API_URL}/ocr/crnn`;
         
         const res = await axios.post(endpoint, formData, config);
-        
-        // Save to the correct state based on what we actually ran
+
         if (targetModel === 'grcnn') setOcrDataGRCNN(res.data.data);
         else setOcrDataCRNN(res.data.data);
         
       } else {
-        // Compare Mode runs both regardless
-        const req1 = axios.post('http://localhost:5000/ocr/grcnn', formData, config);
-        const req2 = axios.post('http://localhost:5000/ocr/crnn', formData, config);
+        const req1 = axios.post(`${API_URL}/ocr/grcnn`, formData, config);
+        const req2 = axios.post(`${API_URL}/ocr/crnn`, formData, config);
         const [res1, res2] = await Promise.all([req1, req2]);
         
         setOcrDataGRCNN(res1.data.data);
